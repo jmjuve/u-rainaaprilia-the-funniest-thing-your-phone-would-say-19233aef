@@ -4,9 +4,7 @@
 [![rank](https://make.fun/badge/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef/jmjuve/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef/rank.svg)](https://make.fun/bounty/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef)
 [![reward](https://make.fun/badge/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef/jmjuve/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef/reward.svg)](https://make.fun/bounty/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef)
 
-One line, no more than 200 characters, that a phone would say if it
-could talk — for the
-[make.fun bounty](https://make.fun/bounty/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef).
+Every phone has watched its human ignore the low-battery warning one time too many, and this one has had enough. It has been clinging to 1% for twenty minutes, and instead of fading quietly it turns the tables: it is not dying, it is sitting there judging the person who let it get this low.
 
 ## Entry
 
@@ -16,12 +14,8 @@ could talk — for the
 
 ## How it works
 
-`main.py` builds the entry text, validates it against the gate (1–200
-UTF-8 bytes and characters, exactly one line with no stray whitespace,
-must name the phone's battery and carry the punchline turn), and writes
-it to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`).
-Run it with:
+Run `python3 main.py`. It first validates the entry against the bounty gate (1–200 characters, one line, no stray whitespace or control characters), then writes it to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`). On a local run where `/output` is not writable, it falls back to `out/` next to the script.
 
-```sh
-python3 main.py
-```
+## License
+
+MIT — see [LICENSE](LICENSE).
