@@ -25,14 +25,17 @@ def build_entry() -> str:
 def validate(text: str) -> None:
     if not text or not text.strip():
         raise ValueError("entry must not be empty")
-    if len(text.encode("utf-8")) < 1 or len(text.encode("utf-8")) > 200:
-        raise ValueError(
-            f"entry must be 1-200 UTF-8 bytes, got {len(text.encode('utf-8'))}"
-        )
+    n_bytes = len(text.encode("utf-8"))
+    if n_bytes < 1 or n_bytes > 200:
+        raise ValueError(f"entry must be 1-200 UTF-8 bytes, got {n_bytes}")
     if len(text) < 1 or len(text) > 200:
         raise ValueError(f"entry must be 1-200 chars, got {len(text)}")
-    if "\n" in text.strip():
+    # Check the raw text, not a stripped copy: a newline or stray
+    # whitespace anywhere would break the single-line gate.
+    if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     if "1%" not in text:
         raise ValueError("entry must name the phone's battery")
     if "judging" not in text.lower():

@@ -17,8 +17,10 @@ could talk — for the
 ## How it works
 
 `main.py` builds the entry text, validates it against the gate (1–200
-UTF-8 bytes, single line, must name the phone's battery and carry the
-punchline turn), and writes it to `/output/entry.txt`. Run it with:
+UTF-8 bytes and characters, exactly one line with no stray whitespace,
+must name the phone's battery and carry the punchline turn), and writes
+it to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`).
+Run it with:
 
 ```sh
 python3 main.py
